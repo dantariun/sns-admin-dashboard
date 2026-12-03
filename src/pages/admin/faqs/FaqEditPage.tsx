@@ -6,6 +6,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { ArrowLeft } from 'lucide-react';
 import { PageWrapper } from '@/components/common/wrapper/PageWrapper';
+import { Skeleton } from '@/components/ui/Skeleton/Skeleton';
 import { Button } from '@/components/ui/Button/Button';
 import { Select } from '@/components/ui/Select/Select';
 import { Input } from '@/components/ui/Input/Input';
@@ -39,7 +40,7 @@ export function FaqEditPage() {
   const queryClient = useQueryClient();
   const { addToast } = useToastStore();
 
-  const { data: existing } = useQuery({
+  const { data: existing, isLoading: existingLoading } = useQuery({
     queryKey: ['faq', faqId],
     queryFn: () =>
       apiClient.get<ApiResponse<Faq>>(`/faqs/${faqId}`).then((r) => r.data.data),
@@ -68,6 +69,16 @@ export function FaqEditPage() {
     },
     onError: () => addToast('error', '저장 중 오류가 발생했습니다.'),
   });
+
+  if (isEdit && existingLoading) {
+    return (
+      <PageWrapper title="FAQ 수정">
+        <div className="bg-white rounded-xl border border-gray-200 p-6 max-w-2xl space-y-4">
+          {Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} variant="line" />)}
+        </div>
+      </PageWrapper>
+    );
+  }
 
   return (
     <PageWrapper

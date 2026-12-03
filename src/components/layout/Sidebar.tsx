@@ -19,7 +19,7 @@ const iconMap: Record<string, React.ReactNode> = {
 
 export function Sidebar() {
   const { logout, adminInfo } = useAuthStore();
-  const { sidebarCollapsed, toggleSidebar } = useUiStore();
+  const { sidebarCollapsed, toggleSidebar, setMobileOpen } = useUiStore();
   const [openGroups, setOpenGroups] = useState<string[]>(['회원', '피드', '공지·FAQ']);
   const { location } = useRouterState();
 
@@ -57,6 +57,7 @@ export function Sidebar() {
               <Link
                 key={item.path}
                 to={item.path}
+                onClick={() => setMobileOpen(false)}
                 className={cn(
                   'flex items-center gap-3 px-4 py-2.5 text-sm hover:bg-gray-700 transition-colors',
                   active && 'bg-primary-600 text-white',
@@ -93,6 +94,7 @@ export function Sidebar() {
                 <Link
                   key={child.path}
                   to={child.path}
+                  onClick={() => setMobileOpen(false)}
                   className={cn(
                     'flex items-center pl-11 pr-4 py-2 text-sm text-gray-300 hover:bg-gray-700 transition-colors',
                     isActive(child.path) && 'bg-primary-600 text-white',
